@@ -1,5 +1,3 @@
-# Hydride: A Retargetable and Extensible Synthesis-based Compiler for Modern Hardware Architectures
-
 ## Introduction
 
 Domain-specific hardware accelerators and complex vector extensions to existing architectures
