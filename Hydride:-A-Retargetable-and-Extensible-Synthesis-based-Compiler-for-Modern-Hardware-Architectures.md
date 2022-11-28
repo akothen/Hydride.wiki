@@ -31,9 +31,7 @@ investment in language-independent, retargetable compiler infrastructures, as cl
 have done for decades.
 
 
-The fundamental weakness in
-using manually-engineered targetspecific back ends in DSL compilers to support modern ISAs is that
-it eliminates retargetability. In particular, manually crafting separate,
+The fundamental weakness in using manually-engineered targetspecific back ends in DSL compilers to support modern ISAs is that it eliminates retargetability. In particular, manually crafting separate,
 target-specific code generators for every hardware target is cumbersome,
 error-prone and requires a lot of engineering effort and time. This makes supporting large ISAs or
 extending existing ISAs with new instructions difficult. (A separate problem, shared with traditional
@@ -47,6 +45,7 @@ More generally, requiring every performance-sensitive DSL like Halide or high-le
 inefficient instead of investing in reusable language-independent compiler infrastructures, like
 LLVM, GCC or MLIR.
 
+<img width="935" alt="Screen Shot 2022-11-27 at 9 54 27 PM" src="https://user-images.githubusercontent.com/51676633/204190702-bb4254d1-0792-4b83-847b-418f207578a0.png">
 
 A few recent works have looked at automatically generating backends for DSLs. However, they
 still assume a fixed compiler representation such as LLVM IR. A few recent papers have attempted to
