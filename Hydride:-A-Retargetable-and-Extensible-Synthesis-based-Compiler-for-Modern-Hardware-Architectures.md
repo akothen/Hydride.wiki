@@ -45,7 +45,7 @@ More generally, requiring every performance-sensitive DSL like Halide or high-le
 inefficient instead of investing in reusable language-independent compiler infrastructures, like
 LLVM, GCC or MLIR.
 
-<img width="477" alt="Screen Shot 2022-11-27 at 9 58 49 PM" src="https://user-images.githubusercontent.com/51676633/204191119-25b3fa89-9874-4f1f-9c30-f8a7e199cb83.png">
+<img width="477" alt="Screen Shot 2022-11-27 at 9 59 32 PM" src="https://user-images.githubusercontent.com/51676633/204191202-7b039abe-6e51-4cf9-a85d-89c15c1ac5c4.png">
 
 A few recent works have looked at automatically generating backends for DSLs. However, they
 still assume a fixed compiler representation such as LLVM IR. A few recent papers have attempted to
