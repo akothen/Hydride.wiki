@@ -1,0 +1,3 @@
+AutoMLIR (Auto-Multi-Level Intermediate Representation) is a partially auto-generated and extensible compiler infrastructure. AutoMLIR uses Hydride, a novel compiler that automatically generates retargetable instructions for a language-independent compiler IR (intermediate representation) like LLVM (Low-Level Virtual Machine) IR and uses program synthesis to automatically generate these instructions from Domain-specific compilers such as Halide and MLIR. This allows domain-specific compilers like MLIR, Halide, etc. to evolve automatically as ISAs evolve over time.
+
+![automlir_workflow](https://user-images.githubusercontent.com/51676633/204190316-0ae785cc-da07-4f18-8b21-80f0296e05b6.jpg)
