@@ -150,11 +150,11 @@ compiler IR and the target instructions, pattern matching can be replaced with p
 enabling more robust code generation even for complex vector operations. Hydride achieves these
 goals in practice by solving the following challenges:
 
-(1) Developing an automated strategy to find similar instructions across multiple targets to
+* Developing an automated strategy to find similar instructions across multiple targets to
 automatically design operations for a language-independent compiler IR, including a formal
 semantics for the IR.
-(2) Automatically generating code for mapping the language-independent compiler IR instructions to target-specific instructions.
-(3) Leveraging formal semantics of compiler IR instructions to perform program synthesis in
+* Automatically generating code for mapping the language-independent compiler IR instructions to target-specific instructions.
+* Leveraging formal semantics of compiler IR instructions to perform program synthesis in
 reasonable times for multiple hardware targets (big and small).
 
 There are multiple advantages to generating target-independent IR operations (representing
@@ -162,7 +162,7 @@ equivalences classes of similar machine instructions across architectures), inst
 synthesis directly from a DSL IR to target-specific instructions. In our current work, the primary
 advantage is that the program synthesis from the DSL IR (e.g., Halide IR) exploits these equivalence
 classes to prune the search space of output instructions, greatly reducing synthesis cost. Moreover,
-the total number of synthesized IR operations are an order-of-magnitude fewer than the targetspecific instructions, which would simplify practical considerations like testing, debugging and
+the total number of synthesized IR operations are an order-of-magnitude fewer than the target-specific instructions, which would simplify practical considerations like testing, debugging and
 maintenance. In future, formal methods-based IR-level tools that take advantage of the full formal
 semantics, such as tools for symbolic execution, concolic testing, or program verification, might
 also be greatly simplified by having far fewer operations to support.
