@@ -45,7 +45,7 @@ More generally, requiring every performance-sensitive DSL like Halide or high-le
 inefficient instead of investing in reusable language-independent compiler infrastructures, like
 LLVM, GCC or MLIR.
 
-<img width="935" alt="Screen Shot 2022-11-27 at 9 54 27 PM" src="https://user-images.githubusercontent.com/51676633/204190702-bb4254d1-0792-4b83-847b-418f207578a0.png">
+<img width="477" alt="Screen Shot 2022-11-27 at 9 58 49 PM" src="https://user-images.githubusercontent.com/51676633/204191119-25b3fa89-9874-4f1f-9c30-f8a7e199cb83.png">
 
 A few recent works have looked at automatically generating backends for DSLs. However, they
 still assume a fixed compiler representation such as LLVM IR. A few recent papers have attempted to
@@ -130,6 +130,57 @@ matching approach. Third, it retains the full infrastructure reuse and compiler 
 of traditional retargetable, language-independent compiler infrastructures because all components of
 Hydride are fully language-independent and target-independent, relying only on a source language
 formal semantics, a target ISA pseudocode specification, and a parser for the latter.
+
+
+## Hydride Overview
+
+Hydride is a DSL compiler infrastructure that is retargetable to a wide range of rich and complex
+scalar and vector architectures, is easily extensible to new instructions and instruction sets, uses
+formal semantics of input languages, compiler IR, and target ISAs, and provides robust code
+generation capabilities with high instruction coverage by using fully automated synthesis to
+translate between them. To our knowledge, Hydride is the first system to automatically generate
+language- and target-independent compiler IR operations from machine code semantics. The LLVM
+IR operations Hydride generates are fully compatible with manually designed LLVM IR and can
+take full advantage of all relevant LLVM IR analysis and transformation passes, metadata and
+attributes, and extensive build infrastructure and programming tools.
+The key insight in our work is that it is possible to use automated methods based on formal
+semantics to design (or extend) the mid-level compiler IR automatically instead of manually. Automatic generation can ensure that the compiler IR supports all hardware instructions for multiple,
+complex, potentially large, ISAs. And by automatically generating the formal semantics of both the
+compiler IR and the target instructions, pattern matching can be replaced with program synthesis,
+enabling more robust code generation even for complex vector operations. Hydride achieves these
+goals in practice by solving the following challenges:
+
+(1) Developing an automated strategy to find similar instructions across multiple targets to
+automatically design operations for a language-independent compiler IR, including a formal
+semantics for the IR.
+(2) Automatically generating code for mapping the language-independent compiler IR instructions to target-specific instructions.
+(3) Leveraging formal semantics of compiler IR instructions to perform program synthesis in
+reasonable times for multiple hardware targets (big and small).
+
+There are multiple advantages to generating target-independent IR operations (representing
+equivalences classes of similar machine instructions across architectures), instead of using program
+synthesis directly from a DSL IR to target-specific instructions. In our current work, the primary
+advantage is that the program synthesis from the DSL IR (e.g., Halide IR) exploits these equivalence
+classes to prune the search space of output instructions, greatly reducing synthesis cost. Moreover,
+the total number of synthesized IR operations are an order-of-magnitude fewer than the targetspecific instructions, which would simplify practical considerations like testing, debugging and
+maintenance. In future, formal methods-based IR-level tools that take advantage of the full formal
+semantics, such as tools for symbolic execution, concolic testing, or program verification, might
+also be greatly simplified by having far fewer operations to support.
+The overall workflow of Hydride is shown in Figure 2. Hydride operates in two phases: an offline
+and an online phase. During the offline phase, Hydride Code Generator Generator (described
+in Section 3) uses ISA pseudocode specifications provided commonly by hardware vendors to
+automatically generate target-agnostic, retargetable IR instructions for a language-independent
+compiler IR like LLVM along with their semantics, which we call the AutoLLVM IR. During the
+online phase (i.e., at compilation time), Hydride’s Code Synthesizer uses syntax-guided synthesis to translate code for an input program (for example, written in Halide) to the AutoLLVM IR.
+
+<img width="792" alt="Screen Shot 2022-11-27 at 9 57 58 PM" src="https://user-images.githubusercontent.com/51676633/204191030-2e2c4f8f-3641-4eaf-bec4-e3e6a6b007f5.png">
+
+
+
+
+
+
+
 
 
 
